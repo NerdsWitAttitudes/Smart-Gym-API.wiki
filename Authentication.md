@@ -22,3 +22,9 @@ When this is done the request goes through the same process as if you were to up
  
 
 ## Log in
+Logging in is the process of allowing the user to authenticate him or herself within the system. This happens based on an email address and password that the user previously set when creating their account.
+
+The endpoint is described in our [Apiary](http://docs.smartgym.apiary.io/#reference/authentication/login-a-user/login) documentation.
+
+When the request comes in we first check if the request body does indeed contain an email address and password. If this is the case we will attempt to find the user using said email address. When the user is indeed found we hash the given password and see if it matches the hashed password stored for the user. If this is the case the user's session is started and the request handler will return a cookie the user can use to authenticate him or herself. See the [relevant code](https://github.com/NerdsWitAttitudes/Smart-Gym-API/blob/develop/smartgymapi/handlers/auth.py#L26-L56) for more information.
+
