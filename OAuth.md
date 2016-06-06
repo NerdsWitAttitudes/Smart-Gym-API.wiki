@@ -12,4 +12,16 @@ def __acl__(self):
     return ((Allow, 'client:confidential', 'checkin'),)
 ```
 
-The client credentials flow works as follows. The client makes a request to `/oauth/token` to request a token. This request should have a `Authorization` header like `Basic <base64 encoded client_id:client_secret>`. If the client is validated an access token of the type `Bearer` will be returned. The client can use this access token in it's Authorization header until it expires. The API will not issue a refresh token therefore the client will have to request a new token using the flow just described. For more information see our [Apiary documentation](http://docs.smartgym.apiary.io/#reference/oauth) and the [official OAuth 2 documentation](https://tools.ietf.org/html/rfc6749#section-4.4).
+The client credentials flow works as follows. The client makes a request to `/oauth/token` to request a token. This request should have a `Authorization` header like `Basic <base64 encoded client_id:client_secret>`. If the client is validated an access token of the type `Bearer` will be returned. 
+
+```
+     +---------+                                  +---------------+
+     |         |                                  |               |
+     |         |>--(A)- Client Authentication --->| Authorization |
+     | Client  |                                  |     Server    |
+     |         |<--(B)---- Access Token ---------<|               |
+     |         |                                  |               |
+     +---------+                                  +---------------+
+```
+
+The client can use this access token in it's Authorization header until it expires. The API will not issue a refresh token therefore the client will have to request a new token using the flow just described. For more information see our [Apiary documentation](http://docs.smartgym.apiary.io/#reference/oauth) and the [official OAuth 2 documentation](https://tools.ietf.org/html/rfc6749#section-4.4).
