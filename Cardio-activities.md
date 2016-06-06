@@ -1,0 +1,2 @@
+# Cardio activities
+When an user has an active session in the gym, the API can create a cardio activity session. The eindpoints of cardio activity are described at [Apiary](docs.smartgym.apiary.io).  Starting a session requires an active activity, this session will be assigned to this active activity. When the user has stopped doing a workout the cardio activity session will close. Then it will POST all session data to the API to be stored.
